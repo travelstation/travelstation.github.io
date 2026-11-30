@@ -1,0 +1,12 @@
+{
+  "appId": "dev.jhyoo.travelstation",
+  "appName": "여행 정거장",
+  "webDir": "www",
+  "backgroundColor": "#2b2238",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#2b2238",
+    "scrollEnabled": false,
+    "allowsLinkPreview": false
+  }
+}

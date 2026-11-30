@@ -1,0 +1,47 @@
+  <div class="over" id="joinOver" hidden>
+    <div class="book">
+      <h3>여행자 등록</h3>
+      <p class="sub">사진을 올리거나 좋아요를 누르려면 닉네임이 필요해요. 이메일이나 전화번호는 받지 않아요.</p>
+      <label class="fl">닉네임 (1~12자)<input id="jNick" maxlength="12" placeholder="예: 느긋한여행자"></label>
+      <label class="agree"><input type="checkbox" id="jAge"><span>(필수) 만 14세 이상이에요.</span></label>
+      <label class="agree"><input type="checkbox" id="jTerms"><span>(필수) <button type="button" class="lnk inline" data-doc="terms.html">이용약관</button>에 동의해요.</span></label>
+      <label class="agree"><input type="checkbox" id="jPriv"><span>(필수) <button type="button" class="lnk inline" data-doc="privacy.html">개인정보 처리방침</button>에 동의해요.</span></label>
+      <p class="note">불쾌하거나 부적절한 사진, 남의 사진은 올릴 수 없어요. 신고된 사진은 검토 후 삭제되고, 규칙을 어기면 이용이 제한될 수 있어요.</p>
+      <p class="err" id="jErr" role="alert"></p>
+      <div class="row2"><button class="pbtn" id="jCancel" type="button">나중에</button><button class="pbtn pri" id="jOk" type="button">시작하기</button></div>
+    </div>
+  </div>
+  <div class="over" id="moreOver" hidden>
+    <div class="book">
+      <h3 id="mWho">사진</h3>
+      <p class="sub">문제가 있는 사진이면 알려 주세요. 신고가 3번 쌓이면 바로 숨겨지고, 운영자가 24시간 안에 검토해요.</p>
+      <div id="mReasons" class="rads"></div>
+      <button class="pbtn pri wide" id="mReport" type="button">신고하기</button>
+      <button class="pbtn wide" id="mBlock" type="button">이 사용자 차단하기</button>
+      <button class="pbtn close" id="mClose" type="button">닫기</button>
+    </div>
+  </div>
+  <div class="over" id="menuOver" hidden>
+    <div class="book">
+      <h3>메뉴</h3>
+      <p class="sub" id="mNickLine"></p>
+      <div class="menu">
+        <button class="pbtn" id="sndToggle" type="button">소리 끄기</button>
+        <button class="pbtn" type="button" data-doc="terms.html">이용약관</button>
+        <button class="pbtn" type="button" data-doc="privacy.html">개인정보 처리방침</button>
+        <button class="pbtn" id="blockedBtn" type="button">차단한 사용자 관리</button>
+        <button class="pbtn" id="contactBtn" type="button">문의하기</button>
+        <p class="note">문의 이메일: <span id="contactAddr"></span></p>
+        <button class="pbtn danger" id="delAcct" type="button">내 계정과 데이터 삭제</button>
+        <p class="note">여행 정거장 1.0.0</p>
+      </div>
+      <button class="pbtn close" id="menuClose" type="button">닫기</button>
+    </div>
+  </div>
+  <div class="over" id="blkOver" hidden>
+    <div class="book"><h3>차단한 사용자</h3><div id="blkList"></div><button class="pbtn close" id="blkClose" type="button">닫기</button></div>
+  </div>
+  <div class="over doc" id="docOver" hidden>
+    <div class="book"><h3 id="docTitle">문서</h3><iframe id="docFrame" title="문서 내용"></iframe><button class="pbtn close" id="docClose" type="button">닫기</button></div>
+  </div>
+  <div class="toast" id="toast" role="status" hidden></div>

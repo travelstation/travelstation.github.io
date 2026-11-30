@@ -9,3 +9,6 @@
 플레이: https://travelstation.github.io/
 
 - [개인정보 처리방침](privacy.html) · [이용약관](terms.html)
+
+## 앱 프로젝트
+iOS 앱(Capacitor) 프로젝트와 앱스토어 자료는 [app/](app/) 폴더에 있어요. 출시 순서는 [app/README.md](app/README.md)를 보세요.

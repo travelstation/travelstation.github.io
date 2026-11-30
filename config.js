@@ -1,4 +1,4 @@
-// 출시 전에 이 값을 실제 정보로 바꿔 주세요. (바꾼 뒤 npm run sync)
+// 문의 이메일 (메뉴 > 문의하기에 표시돼요)
 window.APP_CONFIG = {
-  contactEmail: 'support@example.com'
+  contactEmail: 'jh.yoo.dev@gmail.com'
 };
