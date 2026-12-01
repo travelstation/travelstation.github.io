@@ -820,7 +820,7 @@ function postcard(){const d=cur;
     $('ov').innerHTML=drawCourse($('mc'),d)}
   if(tab==='map'){const k=d.far?'wd':'kr',M=MAPS[k];tb.innerHTML=`<div class="mapbox ${k}"><canvas id="mc" width="${M.w}" height="${M.h}"></canvas><div id="ov"></div></div><p class="cap">${d.far?`서울에서 ${d.n}까지, 점선을 따라 비행기로 슝`:`깃발이 ${d.n}이에요. 작은 점은 지금까지 다녀온 국내 여행지예요.`}<br>${d.addr}</p>`;
     $('ov').innerHTML=drawMap(k,$('mc'),d)}
-  if(tab==='meme'){tb.innerHTML=`<div class="pframe"><div class="in"><div class="pimg"><img id="ph" alt="${d.n} 대표 사진" decoding="async" hidden><canvas id="pdot" width="120" height="90" hidden></canvas><canvas id="mc" width="64" height="48"></canvas><span class="ptag" id="ptag">도트 일러스트 · 실제 사진 준비 중</span></div><p class="pcap">${d.cap}</p><div class="prow"><span class="credit" id="cr"></span><button type="button" class="mini" id="dotBtn" hidden>${dotOn?'원본 사진':'도트 필터'}</button></div></div></div>`;
+  if(tab==='meme'){tb.innerHTML=`<div class="pframe"><div class="in"><div class="pimg"><img id="ph" alt="${d.n} 대표 사진" decoding="async" hidden><canvas id="pdot" width="120" height="90" hidden></canvas><canvas id="mc" width="64" height="48"></canvas><span class="ptag" id="ptag">도트 일러스트</span></div><p class="pcap">${d.cap}</p><div class="prow"><span class="credit" id="cr"></span><button type="button" class="mini" id="dotBtn" hidden>${dotOn?'원본 사진':'도트 필터'}</button></div></div></div>`;
     paint($('mc'),LM[d.id]);const img=$('ph');
     const cp=topComm(d.id);
     img.onload=()=>{img.hidden=false;$('mc').hidden=true;$('ptag').hidden=true;$('dotBtn').hidden=false;const c=img.dataset.c?null:CREDITS[d.id];$('cr').textContent=img.dataset.c?'여행자 추천 사진':c?'사진: '+c:'';applyDot()};

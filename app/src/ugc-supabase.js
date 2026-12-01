@@ -108,7 +108,7 @@ $('menuClose').onclick=()=>{sfx('tap');$('menuOver').hidden=true};
 $('sndToggle').onclick=()=>{audioInit();AU.on=!AU.on;$('sndToggle').textContent=AU.on?'소리 끄기':'소리 켜기';if(AU.ac)AU.master.gain.setTargetAtTime(AU.on?.9:0,now(),.25);if(AU.on)sfx('tap')};
 document.querySelectorAll('[data-doc]').forEach(b=>b.onclick=()=>{sfx('page');$('docFrame').src=b.dataset.doc;$('docTitle').textContent=b.textContent;$('docOver').hidden=false});
 $('docClose').onclick=()=>{$('docOver').hidden=true;$('docFrame').src='about:blank'};
-$('contactBtn').onclick=()=>{if(CONTACT_EMAIL)location.href='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent('[여행 정거장] 문의')};$('contactAddr').textContent=CONTACT_EMAIL||'준비 중';
+$('contactBtn').onclick=()=>{if(CONTACT_EMAIL)location.href='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent('[여행 정거장] 문의')};$('contactAddr').textContent=CONTACT_EMAIL;
 $('blockedBtn').onclick=async()=>{sfx('page');const o=$('blkOver'),list=$('blkList');o.hidden=false;
   if(!BLOCKED.size){list.innerHTML='<p class="note">차단한 사용자가 없어요.</p>';return}
   const ids=[...BLOCKED],r=await sb.from('profiles').select('user_id,nickname').in('user_id',ids);(r.data||[]).forEach(x=>{NICK[x.user_id]=x.nickname});

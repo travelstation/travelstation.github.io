@@ -882,7 +882,7 @@ function postcard(){const d=cur;
     $('ov').innerHTML=drawCourse($('mc'),d)}
   if(tab==='map'){const k=d.far?'wd':'kr',M=MAPS[k];tb.innerHTML=`<div class="mapbox ${k}"><canvas id="mc" width="${M.w}" height="${M.h}"></canvas><div id="ov"></div></div><p class="cap">${d.far?`서울에서 ${d.n}까지, 점선을 따라 비행기로 슝`:`깃발이 ${d.n}이에요. 작은 점은 지금까지 다녀온 국내 여행지예요.`}<br>${d.addr}</p>`;
     $('ov').innerHTML=drawMap(k,$('mc'),d)}
-  if(tab==='meme'){tb.innerHTML=`<div class="pframe"><div class="in"><div class="pimg"><img id="ph" alt="${d.n} 대표 사진" decoding="async" hidden><canvas id="pdot" width="120" height="90" hidden></canvas><canvas id="mc" width="64" height="48"></canvas><span class="ptag" id="ptag">도트 일러스트 · 실제 사진 준비 중</span></div><p class="pcap">${d.cap}</p><div class="prow"><span class="credit" id="cr"></span><button type="button" class="mini" id="dotBtn" hidden>${dotOn?'원본 사진':'도트 필터'}</button></div></div></div>`;
+  if(tab==='meme'){tb.innerHTML=`<div class="pframe"><div class="in"><div class="pimg"><img id="ph" alt="${d.n} 대표 사진" decoding="async" hidden><canvas id="pdot" width="120" height="90" hidden></canvas><canvas id="mc" width="64" height="48"></canvas><span class="ptag" id="ptag">도트 일러스트</span></div><p class="pcap">${d.cap}</p><div class="prow"><span class="credit" id="cr"></span><button type="button" class="mini" id="dotBtn" hidden>${dotOn?'원본 사진':'도트 필터'}</button></div></div></div>`;
     paint($('mc'),LM[d.id]);const img=$('ph');
     const cp=topComm(d.id);
     img.onload=()=>{img.hidden=false;$('mc').hidden=true;$('ptag').hidden=true;$('dotBtn').hidden=false;const c=img.dataset.c?null:CREDITS[d.id];$('cr').textContent=img.dataset.c?'여행자 추천 사진':c?'사진: '+c:'';applyDot()};
@@ -1007,7 +1007,7 @@ $('menuClose').onclick=()=>{sfx('tap');$('menuOver').hidden=true};
 $('sndToggle').onclick=()=>{audioInit();AU.on=!AU.on;$('sndToggle').textContent=AU.on?'소리 끄기':'소리 켜기';if(AU.ac)AU.master.gain.setTargetAtTime(AU.on?.9:0,now(),.25);if(AU.on)sfx('tap')};
 document.querySelectorAll('[data-doc]').forEach(b=>b.onclick=()=>{sfx('page');$('docFrame').src=b.dataset.doc;$('docTitle').textContent=b.textContent;$('docOver').hidden=false});
 $('docClose').onclick=()=>{$('docOver').hidden=true;$('docFrame').src='about:blank'};
-$('contactBtn').onclick=()=>{if(CONTACT_EMAIL)location.href='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent('[여행 정거장] 문의')};$('contactAddr').textContent=CONTACT_EMAIL||'준비 중';
+$('contactBtn').onclick=()=>{if(CONTACT_EMAIL)location.href='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent('[여행 정거장] 문의')};$('contactAddr').textContent=CONTACT_EMAIL;
 $('blockedBtn').onclick=async()=>{sfx('page');const o=$('blkOver'),list=$('blkList');o.hidden=false;
   if(!BLOCKED.size){list.innerHTML='<p class="note">차단한 사용자가 없어요.</p>';return}
   const ids=[...BLOCKED],r=await sb.from('profiles').select('user_id,nickname').in('user_id',ids);(r.data||[]).forEach(x=>{NICK[x.user_id]=x.nickname});
